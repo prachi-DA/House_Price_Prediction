@@ -26,7 +26,7 @@ def render_histogram_chart(
     st.echarts_chart(
         {
             "tooltip": {"trigger": "axis"},
-            "grid": {"left": "10%", "right": "4%", "bottom": "20%", "top": "8%"},
+            "grid": {"left": "4%", "right": "4%", "bottom": "14%", "top": "10%", "containLabel": True},
             "dataset": {"source": hist_df},
             "xAxis": {"type": "category", "axisLabel": {"rotate": 35, "fontSize": 10}},
             "yAxis": {"type": "value", "name": count_col},
@@ -56,7 +56,7 @@ def render_correlation_heatmap(
     st.echarts_chart(
         {
             "tooltip": {"position": "top"},
-            "grid": {"height": "65%", "top": "8%", "left": "18%", "right": "8%"},
+            "grid": {"height": "65%", "top": "8%", "left": "6%", "right": "6%", "containLabel": True},
             "xAxis": {
                 "type": "category",
                 "data": cols,

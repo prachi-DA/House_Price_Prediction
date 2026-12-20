@@ -27,7 +27,7 @@ with st.container(border=True):
     )
 
 # KPI Row 1
-with st.grid(4, gap="medium"):
+with st.grid(4, min_column_width=190, gap="medium"):
     st.metric(
         "Total properties",
         f"{ds_info['rows']:,}",
@@ -56,7 +56,7 @@ with st.grid(4, gap="medium"):
     )
 
 # KPI Row 2
-with st.grid(4, gap="medium"):
+with st.grid(4, min_column_width=190, gap="medium"):
     st.metric(
         "Model features",
         f"{len(ds_info['feature_columns'])}",
@@ -127,7 +127,7 @@ with col2:
             {
                 "legend": {},
                 "tooltip": {"trigger": "axis", "valueFormatter": "dollar"},
-                "grid": {"left": "13%", "right": "5%", "bottom": "12%", "top": "14%"},
+                "grid": {"left": "4%", "right": "4%", "bottom": "8%", "top": "14%", "containLabel": True},
                 "dataset": {"source": cat_df},
                 "xAxis": {"type": "category"},
                 "yAxis": {"type": "value", "axisLabel": {"formatter": "dollar"}},

@@ -20,7 +20,7 @@ st.caption(
 )
 
 # Top KPI row for best model
-with st.grid(4, gap="medium"):
+with st.grid(4, min_column_width=190, gap="medium"):
     st.metric("Selected best model", best_name, border=True, height="stretch")
     st.metric("Test MAE", f"${best_metrics['mae']:,.2f}", border=True, height="stretch")
     st.metric("Test RMSE", f"${best_metrics['rmse']:,.2f}", border=True, height="stretch")
@@ -183,12 +183,8 @@ with col4:
 # Prediction Error Analysis Summary
 with st.container(border=True):
     st.subheader("Prediction error analysis")
-    e1, e2, e3, e4 = st.columns(4, gap="medium")
-    with e1:
-        st.metric("Mean residual", f"${np.mean(residuals):+,.2f}", border=True)
-    with e2:
-        st.metric("Median absolute error", f"${np.median(abs_errors):,.2f}", border=True)
-    with e3:
-        st.metric("90th percentile error", f"${np.percentile(abs_errors, 90):,.2f}", border=True)
-    with e4:
-        st.metric("Residual std dev", f"${np.std(residuals):,.2f}", border=True)
+    with st.grid(4, min_column_width=190, gap="medium"):
+        st.metric("Mean residual", f"${np.mean(residuals):+,.2f}", border=True, height="stretch")
+        st.metric("Median absolute error", f"${np.median(abs_errors):,.2f}", border=True, height="stretch")
+        st.metric("90th percentile error", f"${np.percentile(abs_errors, 90):,.2f}", border=True, height="stretch")
+        st.metric("Residual std dev", f"${np.std(residuals):,.2f}", border=True, height="stretch")

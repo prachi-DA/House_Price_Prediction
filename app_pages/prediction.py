@@ -202,8 +202,7 @@ with col_result:
             # Downloadable reports (PDF & CSV)
             pdf_bytes = generate_prediction_pdf(used_inputs, res, best_name)
             csv_bytes = res["input_df"].assign(Predicted_Price=round(pred_price, 2)).to_csv(index=False).encode("utf-8")
-            dl1, dl2 = st.columns(2, gap="small")
-            with dl1:
+            with st.container(horizontal=True):
                 st.download_button(
                     "Download PDF report",
                     data=pdf_bytes,
@@ -212,7 +211,6 @@ with col_result:
                     icon=":material/picture_as_pdf:",
                     width="stretch",
                 )
-            with dl2:
                 st.download_button(
                     "Download CSV",
                     data=csv_bytes,

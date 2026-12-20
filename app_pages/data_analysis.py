@@ -24,29 +24,25 @@ st.caption(
 # Interactive Filters Toolbar (never mutates original CSV)
 with st.container(border=True):
     st.markdown("**Interactive dataset filters**")
-    f1, f2, f3, f4 = st.columns(4, gap="medium")
-    with f1:
+    with st.grid(4, min_column_width=200, gap="medium"):
         loc_filter = st.multiselect(
             "Location",
             options=sorted(df_raw["Location"].unique().tolist()),
             default=sorted(df_raw["Location"].unique().tolist()),
             key="eda_filter_loc",
         )
-    with f2:
         cond_filter = st.multiselect(
             "Condition",
             options=sorted(df_raw["Condition"].unique().tolist()),
             default=sorted(df_raw["Condition"].unique().tolist()),
             key="eda_filter_cond",
         )
-    with f3:
         gar_filter = st.multiselect(
             "Garage",
             options=sorted(df_raw["Garage"].unique().tolist()),
             default=sorted(df_raw["Garage"].unique().tolist()),
             key="eda_filter_gar",
         )
-    with f4:
         price_min = int(df_raw[target_col].min())
         price_max = int(df_raw[target_col].max())
         price_range = st.slider(
@@ -66,27 +62,23 @@ df = df_raw[
 ].copy()
 
 # Export buttons + active record count
-bar_l, bar_r1, bar_r2 = st.columns([2, 1, 1], vertical_alignment="center")
-with bar_l:
+with st.container(horizontal=True, vertical_alignment="center"):
     st.markdown(f"Showing **{len(df):,}** of **{len(df_raw):,}** records")
-with bar_r1:
-    st.download_button(
-        "Export filtered CSV",
-        data=df.to_csv(index=False).encode("utf-8"),
-        file_name="filtered_house_prices.csv",
-        mime="text/csv",
-        icon=":material/download:",
-        width="stretch",
-    )
-with bar_r2:
-    st.download_button(
-        "Dataset Analysis PDF",
-        data=generate_dataset_analysis_pdf(df, meta),
-        file_name="dataset_analysis_report.pdf",
-        mime="application/pdf",
-        icon=":material/picture_as_pdf:",
-        width="stretch",
-    )
+    with st.container(horizontal=True, horizontal_alignment="right", width="content"):
+        st.download_button(
+            "Export filtered CSV",
+            data=df.to_csv(index=False).encode("utf-8"),
+            file_name="filtered_house_prices.csv",
+            mime="text/csv",
+            icon=":material/download:",
+        )
+        st.download_button(
+            "Dataset Analysis PDF",
+            data=generate_dataset_analysis_pdf(df, meta),
+            file_name="dataset_analysis_report.pdf",
+            mime="application/pdf",
+            icon=":material/picture_as_pdf:",
+        )
 
 if df.empty:
     st.warning("No records match the current filter criteria. Adjust the filters above.", icon=":material/warning:")
